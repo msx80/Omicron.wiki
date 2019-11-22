@@ -1,5 +1,10 @@
 Welcome to the Omicron wiki!
 
+# Prerequisites
+
+You need an environment with at least a JDK and Maven, possibly and IDE.
+Here's a detailed, step by step guide to [[setup Eclipse|Setup]] to run Omicron projects.
+
 # Project setup
 
 Omicron projects are based on a simple hierarchy of Maven dependencies. The following maven artifact are included:
