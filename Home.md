@@ -1,3 +1,5 @@
+## Wiki is currently outdated, will update soon :)
+
 Welcome to the Omicron wiki!
 
 # Prerequisites
