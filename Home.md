@@ -4,19 +4,25 @@ Welcome to the Omicron wiki!
 
 # Prerequisites
 
-You need an environment with at least a JDK and Maven, possibly and IDE.
+You need an environment with at least a JDK 8+, possibly and IDE.
 Here's a detailed, step by step guide to [[setup Eclipse|Setup]] to run Omicron projects.
 
 # Project setup
 
-Omicron projects are based on a simple hierarchy of Maven dependencies. The following maven artifact are included:
+Omicron is built as a multi module maven project. The following modules are included:
 
-* [omicron-api](https://github.com/msx80/Omicron/tree/master/api): this is the core of the system, which contains the API to control game I/O. It's a bunch of Interfaces and some helper classes, with no other dependencies.
-* [omicron-engine](https://github.com/msx80/Omicron/tree/master/engine): this is the engine that is able to run games compiled against omicron-api. It's based on libgdx and can run on Android or Desktop (eventually it should run on any libgdx-supported platform).
-* [desktop](https://github.com/msx80/Omicron/tree/master/desktop): this is the Desktop launcher. It takes your game and the engine and will run it in any Opengl-enable environment (windows, linux, etc).
+* [omicron-api](https://github.com/msx80/Omicron/tree/master/omicron-player/omicron-api): this is the core of the system, which contains the API to control game I/O. It's a bunch of Interfaces and some helper classes, with no other dependencies.
+* [omicron-engine](https://github.com/msx80/Omicron/tree/master/omicron-player/omicron-engine): this is the engine that is able to run games compiled against omicron-api. It's based on libgdx and can run on Android or Desktop (eventually it should run on any libgdx-supported platform).
+* [desktop](https://github.com/msx80/Omicron/tree/master/omicron-player/omicron-desktop): this is the Desktop launcher. It takes your game and the engine and will run it in any Opengl-enable environment (windows, linux, etc).
 * [android](https://github.com/msx80/Omicron/tree/master/android): this is the Android launcher. It's a generic Android app that can be configured with a simple file [omicron.properties](https://github.com/msx80/Omicron/blob/master/android/omicron.properties) to build an Android app that plays your game.
 
 # Getting started
+
+First you have to build the Omicron Player, you can do this by going into the omicron-player directory and giving the command:
+
+`gradlew build`
+
+This will create an OmicronPlayer.jar, your cartridge player. To facilitate your job it will also push some dependencies (like the omicron-api) to your local maven repo, since they are not yet published on public repositories).
 
 First up, you should create a Maven project that depends on `omicron-api`. Here's a typical `pom.xml` (you can easily create maven project on Eclipse or just start with the included [HelloWorld](https://github.com/msx80/Omicron/tree/master/demo/HelloWorld/hello-world) example):
 
