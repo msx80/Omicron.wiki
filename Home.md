@@ -22,9 +22,16 @@ First you have to build the Omicron Player, you can do this by going into the om
 
 `gradlew build`
 
-This will create an OmicronPlayer.jar, your cartridge player. To facilitate your job it will also push some dependencies (like the omicron-api) to your local maven repo, since they are not yet published on public repositories).
+This will create an OmicronPlayer.jar, your cartridge player. To facilitate your job it will also push some dependencies (like the omicron-api) to your local maven repo, since they are not yet published on public repositories.
 
-First up, you should create a Maven project that depends on `omicron-api`. Here's a typical `pom.xml` (you can easily create maven project on Eclipse or just start with the included [HelloWorld](https://github.com/msx80/Omicron/tree/master/demo/HelloWorld/hello-world) example):
+Now you can build a cart, go to the demo/FeatureDemo directory and enter:
+
+`gradlew build`
+
+A cartridge named `FeaturesDemo.omicron` will be created!
+Now run the player and load the cartridge from it, or just run it from the command line, like:
+
+`java -jar OmicronPlayer.jar ../demo/FeatureDemo/FeaturesDemo.omicron`
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
