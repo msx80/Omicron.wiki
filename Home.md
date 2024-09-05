@@ -11,27 +11,25 @@ Here's a detailed, step by step guide to [[setup Eclipse|Setup]] to run Omicron 
 
 Omicron is built as a multi module maven project. The following modules are included:
 
-* [omicron-api](https://github.com/msx80/Omicron/tree/master/omicron-player/omicron-api): this is the core of the system, which contains the API to control game I/O. It's a bunch of Interfaces and some helper classes, with no other dependencies.
-* [omicron-engine](https://github.com/msx80/Omicron/tree/master/omicron-player/omicron-engine): this is the engine that is able to run games compiled against omicron-api. It's based on libgdx and can run on Android or Desktop (eventually it should run on any libgdx-supported platform).
-* [desktop](https://github.com/msx80/Omicron/tree/master/omicron-player/omicron-desktop): this is the Desktop launcher. It takes your game and the engine and will run it in any Opengl-enable environment (windows, linux, etc).
-* [android](https://github.com/msx80/Omicron/tree/master/android): this is the Android launcher. It's a generic Android app that can be configured with a simple file [omicron.properties](https://github.com/msx80/Omicron/blob/master/android/omicron.properties) to build an Android app that plays your game.
+TODO list and describe
 
 # Getting started
 
 First you have to build the Omicron Player, you can do this by going into the omicron-player directory and giving the command:
 
-`gradlew build`
+`mvn clean package`
 
-This will create an OmicronPlayer.jar, your cartridge player. To facilitate your job it will also push some dependencies (like the omicron-api) to your local maven repo, since they are not yet published on public repositories.
+This will create an omicron.jar file under `omicron-assembly\target`. This is the cartridge player, you can run it and open `.omicron` cartridge files. 
 
 Now you can build a cart, go to the demo/FeatureDemo directory and enter:
 
-`gradlew build`
+`mvn clean install`
 
-A cartridge named `FeaturesDemo.omicron` will be created!
+A cartridge named `feature-demo.omicron` will be created!
+
 Now run the player and load the cartridge from it, or just run it from the command line, like:
 
-`java -jar OmicronPlayer.jar ../demo/FeatureDemo/FeaturesDemo.omicron`
+java -jar omicron.jar yourpath/demo/FeatureDemo/feature-demo.omicron
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
